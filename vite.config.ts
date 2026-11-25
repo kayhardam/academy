@@ -92,6 +92,7 @@ export default defineConfig({
             'plans/**',
             'coachboard/**',
             'scripts/tests/fixtures/**',
+            'tests/fixtures/**',
         ],
         sortTailwindcss: {
             functions: ['clsx', 'cn', 'cva'],
