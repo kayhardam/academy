@@ -21,9 +21,11 @@ Een serie-bestand is `content/series/nl/<slug>.md` met `title`, `summary`, `ages
 
 **B. Datamodel en import.** Voorstel voor de tabellen; Kay schrijft de migraties en de modellen zelf.
 
-- `series`: `lang`, `slug`, `title`, `summary`, `age_min`, `age_max`, `position`. Uniek op `lang` en `slug`.
-- `exercises`: `lang`, `slug`, `type`, `title`, `category`, `age_min`, `age_max`, `level`, `summary`, `details` (jsonb), `board` (jsonb), `link`, `canonical_path`, `archived_at`. Uniek op `lang` en `slug`.
+- `series`: `lang`, `slug`, `title`, `summary`, `ages` (jsonb), `position`. Uniek op `lang` en `slug`.
+- `exercises`: `lang`, `slug`, `type`, `title`, `category`, `ages` (jsonb), `level`, `summary`, `details` (jsonb), `board` (jsonb), `link`, `canonical_path`, `archived_at`. Uniek op `lang` en `slug`.
 - `series_exercise`: `series_id`, `exercise_id`, `position`. Uniek op serie en positie.
+
+`ages` is de lijst leeftijdsgroepen zoals in `library.json` en het Coachboard, de jongste eerst, bijvoorbeeld `["u12", "u14"]`. `agesLabel()` krijgt hem zo, en het filter zoekt met `whereJsonContains`.
 
 `php artisan library:import` leest het JSON-bestand in één transactie. Opnieuw draaien verandert niets. Een oefening die uit de bron verdwijnt wordt gearchiveerd en niet verwijderd, zodat bewaarde trainingen in stap 5 heel blijven.
 
@@ -105,7 +107,7 @@ Bij ja: de pagina komt in deel C, en in deel D in de SSR-test en de Lighthouse-m
 
 ### 3. Het filter op leeftijd later
 
-Alle acht series zijn voor 13 t/m 16 jaar (`plans/stap-2-inhoud.md`). "13-14 jaar" en "15-16 jaar" tonen dus dezelfde lijst: een filter dat niets doet. Voorstel: stap 4 bouwt het filter niet. Het komt terug zodra een serie andere leeftijden heeft. De kolommen `age_min` en `age_max` blijven, en elke serie toont haar leeftijd met `agesLabel()`.
+Alle acht series zijn voor 13 t/m 16 jaar (`plans/stap-2-inhoud.md`). "13-14 jaar" en "15-16 jaar" tonen dus dezelfde lijst: een filter dat niets doet. Voorstel: stap 4 bouwt het filter niet. Het komt terug zodra een serie andere leeftijden heeft. De kolom `ages` blijft, en elke serie toont haar leeftijd met `agesLabel()`.
 
 Bij ja vervalt: het filter in de tests en de pagina's van deel C, de teksten "Leeftijd" en "Alle leeftijden", de vorm van het filter in de URL en de regel over het filter in "Klaar als". De browsertest gaat van de startpagina direct naar een serie.
 
