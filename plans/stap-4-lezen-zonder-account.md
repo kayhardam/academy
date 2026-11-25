@@ -190,6 +190,12 @@ Kay heeft de migraties en de modellen geschreven.
 3. Controleer dat de tests op PostgreSQL draaien, lokaal en in CI.
 4. Lees je eigen diff na en open de pull request: wat, waarom, hoe te testen, risico's, en wat je niet hebt
    kunnen testen.
+
+Kays besluiten: A. Een serie die uit library.json verdwijnt wordt verwijderd, met haar koppelingen. B. Een
+test dat lang+slug uniek is, voor series en oefeningen. C. Een bestand zonder oefeningen is een fout en laat
+de database ongemoeid. Let op bij jsonb: Postgres zet de sleutels in een andere volgorde. Controleer dat een
+tweede run dan niets wijzigt (test 2), ook updated_at niet. Zet in het plan de naam van de koppeltabel gelijk
+aan die in Kays migratie.
 ```
 
 ### Deel C, sessie 1: tests voor de pagina's
