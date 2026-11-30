@@ -2,6 +2,8 @@
 
 use App\Models\Exercise;
 use App\Models\Series;
+use Illuminate\Database\QueryException;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Support\Facades\DB;
 
 // The models without the import: the rows come from the fixture, written with
@@ -88,4 +90,52 @@ test('an archived exercise does not count, but keeps its row', function () {
         ->and(Exercise::find($passInPairs->id))->toBeNull()
         ->and(DB::table('exercises')->where('id', $passInPairs->id)->value('archived_at'))
         ->not->toBeNull();
+});
+
+// Below: added in session 2, with the data model.
+
+test('lang and slug are unique, for series and for exercises', function () {
+    $passing = fixtureSeries('passing');
+    $passAndGo = fixtureExercise('pass-and-go');
+
+    // Each in a transaction of its own: after an error, PostgreSQL refuses
+    // every next statement in the transaction where it happened.
+    expect(fn () => DB::transaction(fn () => fixtureSeries('passing')))
+        ->toThrow(UniqueConstraintViolationException::class)
+        ->and(fn () => DB::transaction(fn () => fixtureExercise('pass-and-go')))
+        ->toThrow(UniqueConstraintViolationException::class);
+
+    // The same slug in another language is another row.
+    $passing->replicate()->forceFill(['lang' => 'en'])->save();
+    $passAndGo->replicate()->forceFill(['lang' => 'en'])->save();
+
+    expect(Series::where('slug', 'passing')->pluck('lang')->all())->toEqualCanonicalizing(['nl', 'en'])
+        ->and(Exercise::where('slug', 'pass-and-go')->pluck('lang')->all())->toEqualCanonicalizing(['nl', 'en']);
+});
+
+test('a series has each exercise once and one exercise per position', function () {
+    $passAndGo = fixtureExercise('pass-and-go');
+    $passInPairs = fixtureExercise('pass-in-pairs');
+    $series = fixtureSeries('passing');
+    $series->exercises()->attach($passAndGo->id, ['position' => 1]);
+
+    expect(fn () => DB::transaction(fn () => $series->exercises()->attach($passAndGo->id, ['position' => 2])))
+        ->toThrow(UniqueConstraintViolationException::class)
+        ->and(fn () => DB::transaction(fn () => $series->exercises()->attach($passInPairs->id, ['position' => 1])))
+        ->toThrow(UniqueConstraintViolationException::class);
+});
+
+test('an exercise in a series can not be deleted, a series can, with its links', function () {
+    $passAndGo = fixtureExercise('pass-and-go');
+    $series = fixtureSeries('passing');
+    $series->exercises()->attach($passAndGo->id, ['position' => 1]);
+
+    // Archived, never deleted: the database refuses the mistake.
+    expect(fn () => DB::transaction(fn () => $passAndGo->delete()))
+        ->toThrow(QueryException::class, 'foreign key');
+
+    $series->delete();
+
+    expect(DB::table($series->exercises()->getTable())->count())->toBe(0)
+        ->and(Exercise::count())->toBe(1);
 });

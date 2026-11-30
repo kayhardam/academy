@@ -284,3 +284,92 @@ test('a broken file leaves the database as it was and fails', function (array|st
         'no-such-exercise',
     ],
 ]);
+
+// Below: added in session 2, for Kay's decisions A and C and for what the
+// command says.
+
+test('a series that is gone from library.json is deleted, with its links', function () {
+    $this->artisan('library:import', ['--file' => libraryFile(libraryFixture())])->assertSuccessful();
+    $id = Series::where('slug', 'crossing')->value('id');
+
+    $library = libraryFixture();
+    array_splice($library['series'], fixtureIndex($library['series'], 'crossing'), 1);
+    $this->artisan('library:import', ['--file' => libraryFile($library)])->assertSuccessful();
+
+    expect(Series::pluck('slug')->all())->toBe(['passing'])
+        ->and(DB::table(pivotTable())->where('series_id', $id)->count())->toBe(0)
+        ->and(seriesItems('passing'))->toBe(inPositions(['pass-and-go', 'pass-in-pairs', 'cross-in-pairs']))
+        // Its exercises stay: they are still in library.json.
+        ->and(Exercise::count())->toBe(4);
+});
+
+test('a file without exercises leaves the database as it was and fails', function () {
+    $this->artisan('library:import', ['--file' => libraryFile(libraryFixture())])->assertSuccessful();
+    $before = librarySnapshot();
+    $this->travel(1)->hours();
+
+    $this->artisan('library:import', ['--file' => libraryFile(['items' => [], 'series' => []])])
+        ->expectsOutputToContain('items: there are no exercises.')
+        ->assertFailed();
+
+    expect(librarySnapshot())->toEqual($before);
+});
+
+test('the import says what it changed', function () {
+    $file = libraryFile(libraryFixture());
+
+    $this->artisan('library:import', ['--file' => $file])
+        ->expectsOutput("Imported: {$file}")
+        ->expectsOutput('Exercises (4): new nl/cross-in-pairs, nl/pass-and-go, nl/pass-in-pairs, nl/stop-the-cross.')
+        ->expectsOutput('Series (2): new nl/passing, nl/crossing.')
+        ->assertSuccessful();
+
+    $this->artisan('library:import', ['--file' => $file])
+        ->expectsOutput('Exercises (4): no changes.')
+        ->expectsOutput('Series (2): no changes.')
+        ->assertSuccessful();
+
+    $changed = withoutItem(withItem(libraryFixture(), 'cross-in-pairs', ['title' => 'Kruisen in drietallen']), 'pass-in-pairs');
+    $this->artisan('library:import', ['--file' => libraryFile($changed)])
+        ->expectsOutput('Exercises (3): updated nl/cross-in-pairs; archived nl/pass-in-pairs.')
+        ->expectsOutput('Series (2): updated nl/passing.')
+        ->assertSuccessful();
+
+    $this->artisan('library:import', ['--file' => $file])
+        ->expectsOutput('Exercises (4): updated nl/cross-in-pairs; back from the archive nl/pass-in-pairs.')
+        ->assertSuccessful();
+});
+
+test('an error is one line each, after a line that says nothing changed', function () {
+    $library = libraryFixture();
+    $library['items'][0]['title'] = null;
+    $library['series'][1]['position'] = 'third';
+    $file = libraryFile($library);
+
+    $this->artisan('library:import', ['--file' => $file])
+        ->expectsOutput("Not imported, the database is unchanged: {$file}")
+        ->expectsOutput('items.0 "cross-in-pairs": title is not a string.')
+        ->expectsOutput('series.1 "crossing": position is not a whole number.')
+        ->assertExitCode(1);
+});
+
+test('without --file it reads database/data/library.json', function () {
+    $this->app->useDatabasePath(importDir());
+    mkdir(importDir().'/data', recursive: true);
+    $path = importDir().'/data/library.json';
+
+    try {
+        $this->artisan('library:import')
+            ->expectsOutput("Not imported, the database is unchanged: {$path}")
+            ->expectsOutput("{$path} does not exist. npm run export makes it.")
+            ->assertFailed();
+
+        file_put_contents($path, json_encode(libraryFixture(), JSON_THROW_ON_ERROR));
+        $this->artisan('library:import')->expectsOutput("Imported: {$path}")->assertSuccessful();
+
+        expect(Exercise::count())->toBe(4);
+    } finally {
+        @unlink($path);
+        @rmdir(importDir().'/data');
+    }
+});
