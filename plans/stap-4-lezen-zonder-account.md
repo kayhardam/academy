@@ -11,7 +11,7 @@ Een jeugdtrainer vindt zonder account een serie voor zijn leeftijdsgroep, ziet d
 | Deel | Wat | Wie |
 |---|---|---|
 | A | Export: van Markdown en serie-bestanden naar één JSON-bestand | Claude Code |
-| B | Datamodel en import in de database | Kay schrijft het datamodel, Claude Code de tests en het importcommando |
+| B | Datamodel en import in de database | Claude Code: de tests, het datamodel en het importcommando. Kay reviewt |
 | C | De drie pagina's | Kay schrijft de eerste versie, Claude Code de tests, de review en de afwerking |
 | D | Vindbaarheid, deploy en vrijgave | Claude Code, Kay controleert live |
 
@@ -19,11 +19,13 @@ Een jeugdtrainer vindt zonder account een serie voor zijn leeftijdsgroep, ziet d
 
 Een serie-bestand is `content/series/nl/<slug>.md` met `title`, `summary`, `ages` en `items` (de slugs in volgorde). Kay schrijft de drie bestanden.
 
-**B. Datamodel en import.** Voorstel voor de tabellen; Kay schrijft de migraties en de modellen zelf.
+**B. Datamodel en import.** De tabellen. Claude Code schrijft de migraties en de modellen, Kay reviewt ze: besluit van 30 november. Eerst stond hier dat Kay ze zelf schrijft.
 
-- `series`: `lang`, `slug`, `title`, `summary`, `age_min`, `age_max`, `position`. Uniek op `lang` en `slug`.
-- `exercises`: `lang`, `slug`, `type`, `title`, `category`, `age_min`, `age_max`, `level`, `summary`, `details` (jsonb), `board` (jsonb), `link`, `canonical_path`, `archived_at`. Uniek op `lang` en `slug`.
-- `series_exercise`: `series_id`, `exercise_id`, `position`. Uniek op serie en positie.
+- `series`: `lang`, `slug`, `title`, `summary`, `ages` (jsonb), `position`. Uniek op `lang` en `slug`.
+- `exercises`: `lang`, `slug`, `type`, `title`, `category`, `ages` (jsonb), `level`, `summary`, `details` (jsonb), `board` (jsonb), `link`, `canonical_path`, `archived_at`. Uniek op `lang` en `slug`.
+- `exercise_series`: `series_id`, `exercise_id`, `position`. Uniek op serie en positie, en op serie en oefening. De naam is die van Laravel zelf: de twee modellen op alfabet.
+
+`ages` is de lijst leeftijdsgroepen zoals in `library.json` en het Coachboard, de jongste eerst, bijvoorbeeld `["u12", "u14"]`. `agesLabel()` krijgt hem zo, en het filter zoekt met `whereJsonContains`.
 
 `php artisan library:import` leest het JSON-bestand in één transactie. Opnieuw draaien verandert niets. Een oefening die uit de bron verdwijnt wordt gearchiveerd en niet verwijderd, zodat bewaarde trainingen in stap 5 heel blijven.
 
@@ -63,7 +65,7 @@ Bestaand en ongewijzigd: "Afspelen", "Open in het bord", "Vorige", "Volgende", "
 - De drie serie-bestanden en alle nieuwe tekst.
 - De vorm van het filter in de URL. Voorstel: `/nl?age=13-14`, in jaren zoals op de site.
 - Drie dev-dependencies:
-  - `yaml` (npm): de front matter lezen in het exportscript. Zonder: een eigen parser, en die is breekbaar.
+  - `yaml` (npm): de front matter lezen in het exportscript. Zonder: een eigen parser, en die is breekbaar. **Besloten:** ja, samen met `zod`, in deel A (PR #6).
   - `@playwright/test` en `@axe-core/playwright` (npm): browsertests en toegankelijkheid, zoals in het Coachboard. De starterkit brengt zelf geen browsertests mee. Claude Code weegt eerst de browsertests van Pest af en legt het verschil voor.
 - De drie voorstellen in de aanvulling hieronder.
 
@@ -105,7 +107,7 @@ Bij ja: de pagina komt in deel C, en in deel D in de SSR-test en de Lighthouse-m
 
 ### 3. Het filter op leeftijd later
 
-Alle acht series zijn voor 13 t/m 16 jaar (`plans/stap-2-inhoud.md`). "13-14 jaar" en "15-16 jaar" tonen dus dezelfde lijst: een filter dat niets doet. Voorstel: stap 4 bouwt het filter niet. Het komt terug zodra een serie andere leeftijden heeft. De kolommen `age_min` en `age_max` blijven, en elke serie toont haar leeftijd met `agesLabel()`.
+Alle acht series zijn voor 13 t/m 16 jaar (`plans/stap-2-inhoud.md`). "13-14 jaar" en "15-16 jaar" tonen dus dezelfde lijst: een filter dat niets doet. Voorstel: stap 4 bouwt het filter niet. Het komt terug zodra een serie andere leeftijden heeft. De kolom `ages` blijft, en elke serie toont haar leeftijd met `agesLabel()`.
 
 Bij ja vervalt: het filter in de tests en de pagina's van deel C, de teksten "Leeftijd" en "Alle leeftijden", de vorm van het filter in de URL en de regel over het filter in "Klaar als". De browsertest gaat van de startpagina direct naar een serie.
 
@@ -174,21 +176,28 @@ Doel: tests die nu nog falen. Kay schrijft daarna zelf de migraties en de modell
 Schrijf zelf geen migraties, modellen of het commando. Stop na punt 4.
 ```
 
-### Deel B, sessie 2: het importcommando
+### Deel B, sessie 2: het datamodel en het importcommando
+
+Op 30 november besloot Kay dat Claude Code de migraties en de modellen schrijft. Dit is de startprompt van die dag. Hij vervangt de eerdere, waarin Claude Code Kays migraties zou reviewen.
 
 ```text
 Lees AGENTS.md en plans/stap-4-lezen-zonder-account.md. Werk alleen aan deel B, sessie 2, op de branch
 step-4b-import.
 
-Kay heeft de migraties en de modellen geschreven.
+Kay heeft op 30 november besloten dat jij de migraties en de modellen schrijft. Hij reviewt ze in de pull
+request. De tests van sessie 1 zijn de opdracht: verander ze niet. Lijkt een test fout, stop dan en leg
+het voor.
 
-1. Review zijn migraties en modellen: leg uit wat beter kan en waarom. Pas alleen aan wat hij goedkeurt.
+1. Schrijf de migraties en de modellen voor de tabellen van deel B, tot de modeltests van sessie 1 slagen.
 2. Schrijf php artisan library:import tot alle tests van sessie 1 slagen. Eén transactie; duidelijke
    meldingen; een foutcode bij elke fout.
 3. Controleer dat de tests op PostgreSQL draaien, lokaal en in CI.
 4. Lees je eigen diff na en open de pull request: wat, waarom, hoe te testen, risico's, en wat je niet hebt
-   kunnen testen.
+   kunnen testen. Leg daarin in gewone taal uit wat elke migratie en elk model doet, met een link naar de
+   documentatie van Laravel.
 ```
+
+Kays besluiten bij deze sessie, uitgevoerd in PR #8: A. Een serie die uit library.json verdwijnt wordt verwijderd, met haar koppelingen. B. Een test dat lang+slug uniek is, voor series en oefeningen. C. Een bestand zonder oefeningen is een fout en laat de database ongemoeid. Let op bij jsonb: Postgres zet de sleutels in een andere volgorde. Controleer dat een tweede run dan niets wijzigt (test 2), ook updated_at niet. De koppeltabel heet `exercise_series`, zoals in de migratie.
 
 ### Deel C, sessie 1: tests voor de pagina's
 

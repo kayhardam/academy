@@ -48,3 +48,19 @@ function something()
 {
     // ..
 }
+
+/**
+ * The library of the tests: what the export makes of tests/fixtures/library/
+ * (two series, four exercises, one of them in both series). Made again, and
+ * checked to be current, by scripts/tests/import-fixture.test.mjs.
+ *
+ * @return array{items: list<array<string, mixed>>, series: list<array<string, mixed>>}
+ */
+function libraryFixture(): array
+{
+    return json_decode(
+        (string) file_get_contents(__DIR__.'/fixtures/library/library.json'),
+        true,
+        flags: JSON_THROW_ON_ERROR,
+    );
+}

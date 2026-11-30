@@ -53,7 +53,7 @@ Stap 1, 2 en 3 zijn af. Van stap 4 is deel A, de export, gemerged (PR #6); deel 
 
 ## Wie doet wat
 
-- **Kay:** beslissen, het datamodel en de eerste pagina's zelf schrijven, reviewen en mergen. Testen met trainers en contact met de bond zijn van hem; geen stap wacht erop.
+- **Kay:** beslissen, de eerste pagina's en het datamodel van stap 5 zelf schrijven, reviewen en mergen. Het datamodel van stap 4 schrijft Claude Code (besluit van 30 november). Testen met trainers en contact met de bond zijn van hem; geen stap wacht erop.
 - **Claude in de chat:** het plan van één pagina en de startprompt per stap, zoekwerk, het whiteboard.
 - **Claude Code:** bouwen. Eén taak is één branch en één pull request.
 

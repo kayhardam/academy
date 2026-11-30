@@ -1,0 +1,450 @@
+{
+  "items": [
+    {
+      "lang": "nl",
+      "slug": "cross-in-pairs",
+      "type": "drill",
+      "title": "Kruisen in tweetallen",
+      "category": "attack",
+      "ages": [
+        "u12",
+        "u14"
+      ],
+      "level": "intermediate",
+      "summary": "Een oefening voor de tests van de import: twee opbouwers kruisen en geven de bal mee.",
+      "details": {
+        "goal": "Kruisen met de bal op tempo.",
+        "organization": {
+          "players": "Tweetallen, met een verdediger erbij.",
+          "equipment": "Een bal per tweetal.",
+          "space": "Een half veld."
+        },
+        "rules": [
+          "De speler met de bal loopt schuin naar binnen."
+        ],
+        "coachingPoints": [
+          "Geef de bal mee, gooi hem niet.",
+          "Loop achter de balbezitter langs."
+        ],
+        "mistakes": [
+          "Je kruist te dicht bij de verdediger."
+        ],
+        "easier": [],
+        "harder": [
+          "De verdediger mag meelopen."
+        ]
+      },
+      "board": {
+        "v": 2,
+        "court": "half",
+        "cones": [],
+        "frames": [
+          {
+            "text": "LO loopt met de bal schuin naar binnen.",
+            "players": [
+              {
+                "team": "a",
+                "label": "LO",
+                "at": [
+                  60,
+                  120
+                ]
+              },
+              {
+                "team": "a",
+                "label": "MO",
+                "at": [
+                  100,
+                  120
+                ]
+              },
+              {
+                "team": "d",
+                "at": [
+                  80,
+                  70
+                ]
+              }
+            ],
+            "balls": [
+              [
+                66,
+                114
+              ]
+            ],
+            "arrows": [
+              {
+                "kind": "run",
+                "from": 0,
+                "pts": [
+                  [
+                    60,
+                    120
+                  ],
+                  [
+                    90,
+                    100
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "text": "MO loopt achter LO langs en krijgt de bal mee.",
+            "players": [
+              {
+                "team": "a",
+                "label": "LO",
+                "at": [
+                  90,
+                  100
+                ]
+              },
+              {
+                "team": "a",
+                "label": "MO",
+                "at": [
+                  100,
+                  120
+                ]
+              },
+              {
+                "team": "d",
+                "at": [
+                  80,
+                  70
+                ]
+              }
+            ],
+            "balls": [
+              [
+                94,
+                96
+              ]
+            ],
+            "arrows": [
+              {
+                "kind": "run",
+                "from": 1,
+                "pts": [
+                  [
+                    100,
+                    120
+                  ],
+                  [
+                    70,
+                    100
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "link": "2.XY9dDoIwDICv0vDcmM2Q6c6gxAMsexjYwHQUAyNe3wLig8nWNf35vswpLC7jHCdiiAz5TZRDSsQFOie9663wuCTVmmgvQY5zRqE-ylXbe1Z4UtIwBrUu_bqs0K4DsiMcSMPwytBThjtBHRJMTTeLk0MYoY7MxIfF4ewX-4e2JVqzkbVUdnK1k0PTZRphMQVuJ5AfPcf4aH--nkgE3n8A",
+      "path": "drills/cross-in-pairs/"
+    },
+    {
+      "lang": "nl",
+      "slug": "pass-and-go",
+      "type": "tactic",
+      "title": "Passen en doorlopen",
+      "category": "attack",
+      "ages": [
+        "u10",
+        "u12"
+      ],
+      "level": "basic",
+      "summary": "Een item voor de tests van de import: de linkeropbouwer speelt de bal en loopt door.",
+      "details": {
+        "coachingPoints": [
+          "Speel de bal en loop meteen door.",
+          "Kijk na je pass naar de cirkel."
+        ]
+      },
+      "board": {
+        "v": 2,
+        "court": "half",
+        "cones": [],
+        "frames": [
+          {
+            "text": "LO speelt de bal naar MO.",
+            "players": [
+              {
+                "team": "a",
+                "label": "LO",
+                "at": [
+                  60,
+                  120
+                ]
+              },
+              {
+                "team": "a",
+                "label": "MO",
+                "at": [
+                  100,
+                  120
+                ]
+              }
+            ],
+            "balls": [
+              [
+                70,
+                112
+              ]
+            ],
+            "arrows": [
+              {
+                "kind": "pass",
+                "from": 0,
+                "pts": [
+                  [
+                    60,
+                    120
+                  ],
+                  [
+                    100,
+                    120
+                  ]
+                ]
+              }
+            ]
+          },
+          {
+            "text": "LO loopt door naar de cirkel.",
+            "players": [
+              {
+                "team": "a",
+                "label": "LO",
+                "at": [
+                  60,
+                  120
+                ]
+              },
+              {
+                "team": "a",
+                "label": "MO",
+                "at": [
+                  100,
+                  120
+                ]
+              }
+            ],
+            "balls": [
+              [
+                110,
+                112
+              ]
+            ],
+            "arrows": [
+              {
+                "kind": "run",
+                "from": 0,
+                "pts": [
+                  [
+                    60,
+                    120
+                  ],
+                  [
+                    70,
+                    70
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "link": "2.ZY7BCgIxDER_JfQcpN2D-xMu6z30UN0cxNKWdv8fJ6voQZiQYYY8Ip7dNY2hhaCt1p5r0-JYBM1ldZHNLDBwkMjZc5gw_tiIZpgwWRf4l0c7p9FU806b0i1lKil1WtaTUf85IXxBHqDZ9MHkWtt-vPdmgHd_9KdmoGJ8AQ",
+      "path": "tactics/pass-and-go/"
+    },
+    {
+      "lang": "nl",
+      "slug": "pass-in-pairs",
+      "type": "drill",
+      "title": "Passen in tweetallen",
+      "category": "attack",
+      "ages": [
+        "u10"
+      ],
+      "level": "basic",
+      "summary": "Een oefening voor de tests van de import: twee spelers passen de bal naar elkaar.",
+      "details": {
+        "goal": "Zuiver passen en vangen.",
+        "organization": {
+          "players": "Tweetallen.",
+          "equipment": "Een bal per tweetal.",
+          "space": "Een half veld."
+        },
+        "rules": [
+          "Na tien passes wissel je van plek."
+        ],
+        "coachingPoints": [
+          "Vang de bal met twee handen."
+        ],
+        "mistakes": [
+          "De bal gaat te hoog."
+        ],
+        "easier": [
+          "Sta dichter bij elkaar."
+        ],
+        "harder": [
+          "Pas met je andere hand."
+        ]
+      },
+      "board": {
+        "v": 2,
+        "court": "half",
+        "cones": [],
+        "frames": [
+          {
+            "text": "De eerste speelt de bal naar de tweede.",
+            "players": [
+              {
+                "team": "a",
+                "at": [
+                  80,
+                  150
+                ]
+              },
+              {
+                "team": "a",
+                "at": [
+                  120,
+                  150
+                ]
+              }
+            ],
+            "balls": [
+              [
+                90,
+                142
+              ]
+            ],
+            "arrows": [
+              {
+                "kind": "pass",
+                "from": 0,
+                "pts": [
+                  [
+                    80,
+                    150
+                  ],
+                  [
+                    120,
+                    150
+                  ]
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "link": "2.RU27CoAwDPyV0DlIFQXd_QD3kCHiDUIpYgv-vqmLcC_uhpPIYbNSkOnMVB-gWkrIgUWistPFITJH7ifn8LlXi4dxaFvPf68cVhBwlwoqF5AqHaDdEmWzu-X2cqALqvoC",
+      "path": "drills/pass-in-pairs/"
+    },
+    {
+      "lang": "nl",
+      "slug": "stop-the-cross",
+      "type": "tactic",
+      "title": "Het kruisen stoppen",
+      "category": "defense",
+      "ages": [
+        "u12",
+        "u14",
+        "u16"
+      ],
+      "level": "basic",
+      "summary": "Een item voor de tests van de import: twee verdedigers spreken af wie de kruisende speler overneemt.",
+      "details": {
+        "coachingPoints": [
+          "Roep wie overneemt."
+        ]
+      },
+      "board": {
+        "v": 2,
+        "court": "half",
+        "cones": [],
+        "frames": [
+          {
+            "text": "Twee verdedigers staan tegenover LO en MO.",
+            "players": [
+              {
+                "team": "a",
+                "label": "LO",
+                "at": [
+                  60,
+                  120
+                ]
+              },
+              {
+                "team": "a",
+                "label": "MO",
+                "at": [
+                  100,
+                  120
+                ]
+              },
+              {
+                "team": "d",
+                "at": [
+                  60,
+                  70
+                ]
+              },
+              {
+                "team": "d",
+                "at": [
+                  100,
+                  70
+                ]
+              }
+            ],
+            "balls": [
+              [
+                66,
+                114
+              ]
+            ],
+            "arrows": []
+          }
+        ]
+      },
+      "link": "2.JU1BCsMwDPuK8dmMZIz0Czu05LKbyaFQUcogLUm2fn9eCpYtWQKpE36i0bt8topMte3Hgcyias4YOcmfTJ34Dls2qsGJvxvcdU0Olxqc-SGI94-e5dcJ0BdlwbKtKNVa5jlTw4q825_GSNY9xRunlH4",
+      "path": "tactics/stop-the-cross/"
+    }
+  ],
+  "series": [
+    {
+      "lang": "nl",
+      "slug": "passing",
+      "title": "Passen",
+      "summary": "Een serie voor de tests van de import: eerst passen en doorlopen, dan in tweetallen, dan kruisen.",
+      "ages": [
+        "u10",
+        "u12"
+      ],
+      "items": [
+        "pass-and-go",
+        "pass-in-pairs",
+        "cross-in-pairs"
+      ],
+      "position": 1
+    },
+    {
+      "lang": "nl",
+      "slug": "crossing",
+      "title": "Kruisen",
+      "summary": "Een serie voor de tests van de import: eerst kruisen in tweetallen, dan het kruisen stoppen.",
+      "ages": [
+        "u12",
+        "u14"
+      ],
+      "items": [
+        "cross-in-pairs",
+        "stop-the-cross"
+      ],
+      "position": 3
+    }
+  ]
+}
