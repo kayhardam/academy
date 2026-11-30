@@ -90,7 +90,8 @@ final readonly class Library
 
         $errors = [];
         $items = self::items($data['items'] ?? null, $errors);
-        $series = self::series($data['series'] ?? null, $items, $errors);
+        // With broken items, every series would name "unknown" exercises: noise.
+        $series = self::series($data['series'] ?? null, $errors === [] ? $items : null, $errors);
 
         if ($errors !== []) {
             throw new InvalidLibrary($errors);
@@ -145,11 +146,12 @@ final readonly class Library
     }
 
     /**
-     * @param  list<Item>  $items
+     * @param  list<Item>|null  $items  null when the items have errors: the
+     *                                  series' exercises are then not looked up
      * @param  list<string>  $errors
      * @return list<SeriesData>
      */
-    private static function series(mixed $list, array $items, array &$errors): array
+    private static function series(mixed $list, ?array $items, array &$errors): array
     {
         if (! is_array($list) || ! array_is_list($list)) {
             $errors[] = 'series: is not a list.';
@@ -157,8 +159,8 @@ final readonly class Library
             return [];
         }
 
-        $known = [];
-        foreach ($items as $item) {
+        $known = null;
+        foreach ($items ?? [] as $item) {
             $known[self::key($item['lang'], $item['slug'])] = true;
         }
 
@@ -186,7 +188,7 @@ final readonly class Library
 
             $itemErrors = [];
             foreach ($one['items'] as $j => $slug) {
-                if (! isset($known[self::key($one['lang'], $slug)])) {
+                if ($known !== null && ! isset($known[self::key($one['lang'], $slug)])) {
                     $itemErrors[] = "{$where}: items.{$j}: \"{$slug}\" is not an item of the file in {$one['lang']}.";
                 } elseif (array_search($slug, $one['items'], true) !== $j) {
                     $itemErrors[] = "{$where}: items.{$j}: \"{$slug}\" is in the series twice.";
@@ -241,7 +243,9 @@ final readonly class Library
     /** Where in the file: "items.2", with the slug when it has one. */
     private static function where(string $list, int $index, mixed $data): string
     {
-        $slug = is_array($data) && is_string($data['slug'] ?? null) ? " \"{$data['slug']}\"" : '';
+        $slug = is_array($data) && is_string($data['slug'] ?? null) && $data['slug'] !== ''
+            ? " \"{$data['slug']}\""
+            : '';
 
         return "{$list}.{$index}{$slug}";
     }
