@@ -229,7 +229,7 @@ final readonly class Library
                 'string' => is_string($value) ? null : 'is not a string',
                 'strings' => is_array($value) && array_is_list($value) && array_filter($value, is_string(...)) === $value
                     ? null : 'is not a list of strings',
-                'object' => is_array($value) ? null : 'is not an object',
+                'object' => is_array($value) && ($value === [] || ! array_is_list($value)) ? null : 'is not an object',
                 'int' => is_int($value) ? null : 'is not a whole number',
             };
             if ($error !== null) {

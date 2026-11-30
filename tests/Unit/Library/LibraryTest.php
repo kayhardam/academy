@@ -81,6 +81,10 @@ test('an error is one line that says where it is', function (mixed $data, array 
         withField('items', 0, 'board', '2.XY9d'),
         ['items.0 "cross-in-pairs": board is not an object.'],
     ],
+    'details that are a list' => [
+        withField('items', 0, 'details', ['Kruisen met de bal op tempo.']),
+        ['items.0 "cross-in-pairs": details is not an object.'],
+    ],
     'a position that is a string' => [
         withField('series', 0, 'position', '1'),
         ['series.0 "passing": position is not a whole number.'],

@@ -66,12 +66,13 @@ final class LibraryImporter
             ]);
             $exercise->archived_at = null;
 
-            match (true) {
-                ! $exercise->exists => $result->exercises['new'][] = $key,
-                $wasArchived => $result->exercises['back from the archive'][] = $key,
-                $exercise->isDirty() => $result->exercises['updated'][] = $key,
-                default => null,
-            };
+            if (! $exercise->exists) {
+                $result->exercises['new'][] = $key;
+            } elseif ($wasArchived) {
+                $result->exercises['back from the archive'][] = $key;
+            } elseif ($exercise->isDirty()) {
+                $result->exercises['updated'][] = $key;
+            }
 
             $exercise->save();
             $ids[$key] = $exercise->id;
@@ -120,11 +121,11 @@ final class LibraryImporter
             $ids = array_map(fn (string $slug) => $exerciseIds[Library::key($data['lang'], $slug)], $data['items']);
             $linksChanged = $this->link($series, $ids);
 
-            match (true) {
-                $isNew => $result->series['new'][] = $key,
-                $isChanged || $linksChanged => $result->series['updated'][] = $key,
-                default => null,
-            };
+            if ($isNew) {
+                $result->series['new'][] = $key;
+            } elseif ($isChanged || $linksChanged) {
+                $result->series['updated'][] = $key;
+            }
         }
 
         // What is left is gone from the library. The database deletes its
