@@ -23,7 +23,7 @@ Een serie-bestand is `content/series/nl/<slug>.md` met `title`, `summary`, `ages
 
 - `series`: `lang`, `slug`, `title`, `summary`, `ages` (jsonb), `position`. Uniek op `lang` en `slug`.
 - `exercises`: `lang`, `slug`, `type`, `title`, `category`, `ages` (jsonb), `level`, `summary`, `details` (jsonb), `board` (jsonb), `link`, `canonical_path`, `archived_at`. Uniek op `lang` en `slug`.
-- `series_exercise`: `series_id`, `exercise_id`, `position`. Uniek op serie en positie.
+- `exercise_series`: `series_id`, `exercise_id`, `position`. Uniek op serie en positie, en op serie en oefening. De naam is die van Laravel zelf: de twee modellen op alfabet.
 
 `ages` is de lijst leeftijdsgroepen zoals in `library.json` en het Coachboard, de jongste eerst, bijvoorbeeld `["u12", "u14"]`. `agesLabel()` krijgt hem zo, en het filter zoekt met `whereJsonContains`.
 
