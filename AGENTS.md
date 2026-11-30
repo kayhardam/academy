@@ -6,7 +6,7 @@ Quality of the product and the code comes before speed and cost. A date may move
 
 ## Who does what
 
-- **Kay** decides, writes the data model and the first pages himself, reviews and merges. Testing with coaches and contact with the federation are his: no step waits for them, and you don't plan them or ask about them.
+- **Kay** decides, writes the first pages and the data model of step 5 himself, reviews and merges. Testing with coaches and contact with the federation are his: no step waits for them, and you don't plan them or ask about them.
 - **Claude in chat** makes the one-page plan and the start prompt for each step, and keeps the whiteboard up to date.
 - **Claude Code** builds one task at a time from that start prompt.
 
