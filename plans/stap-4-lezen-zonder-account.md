@@ -2,6 +2,8 @@
 
 Live op zondag 31 januari 2027. Vier delen, elk met een eigen branch en pull request. `main` werkt na elke merge.
 
+Stand: 30 november 2026. Deel A (PR #6) en deel B (PR #8) zijn gemerged. Deel C wacht op de besluiten onder "Jij beslist".
+
 ## Doel
 
 Een jeugdtrainer vindt zonder account een serie voor zijn leeftijdsgroep, ziet de oefeningen in volgorde en bekijkt elke oefening stap voor stap. Er staan drie series live: Kruisen, De break en 6-0-dekking.
@@ -48,9 +50,11 @@ Nieuwe tekst is eerst van Kay. Voorstel:
 - Startpagina: de kop en één zin eronder. Voorstel voor de zin: "Oefeningen in een vaste opbouw, stap voor stap op het bord."
 - Filter: "Leeftijd" en "Alle leeftijden".
 - Serie: "{n} oefeningen". Oefening: "Oefening {n} van {count}" en "Terug naar {serie}".
-- De vorm van de paginatitels.
+- Paginatitels in de vorm van het Coachboard, met de naam van deze site (voorstel 6): een oefening "Kruisen in tweetallen – handbaloefening | {naam}", een tactiek "… – handbaltactiek | {naam}", een serie "Kruisen – oefenserie | {naam}", de startpagina "{naam}". De beschrijving is de samenvatting; op de startpagina de zin onder de kop.
 
 Bestaand en ongewijzigd: "Afspelen", "Open in het bord", "Vorige", "Volgende", "Stap voor stap", "Aandachtspunten" en de kopjes van een oefening.
+
+**Besluit:** open.
 
 ## Risico's
 
@@ -62,12 +66,15 @@ Bestaand en ongewijzigd: "Afspelen", "Open in het bord", "Vorige", "Volgende", "
 
 ## Jij beslist
 
-- De drie serie-bestanden en alle nieuwe tekst.
-- De vorm van het filter in de URL. Voorstel: `/nl?age=13-14`, in jaren zoals op de site.
+Open op 30 november. Elk besluit staat bij zijn voorstel.
+
+- Vóór deel C, sessie 1: voorstel 1, 2, 3 en 5 in de aanvullingen hieronder.
+- Vóór deel C, sessie 2: de tekst onder "Tekst ter goedkeuring" en voorstel 6, de naam van de site.
+- Vóór deel D: voorstel 4 en de drie serie-bestanden. Voor de bestanden staan voorstellen bovenaan `plans/oefeningen/kruisen.md`, `de-break.md` en `6-0-dekking.md`. Kay schrijft ze, eerst met de twee oefeningen per serie die al in het Coachboard staan. **Besluit:** open.
+- De vorm van het filter in de URL, alleen bij nee op voorstel 3. Voorstel: `/nl?age=13-14`, in jaren zoals op de site.
 - Drie dev-dependencies:
   - `yaml` (npm): de front matter lezen in het exportscript. Zonder: een eigen parser, en die is breekbaar. **Besloten:** ja, samen met `zod`, in deel A (PR #6).
-  - `@playwright/test` en `@axe-core/playwright` (npm): browsertests en toegankelijkheid, zoals in het Coachboard. De starterkit brengt zelf geen browsertests mee. Claude Code weegt eerst de browsertests van Pest af en legt het verschil voor.
-- De drie voorstellen in de aanvulling hieronder.
+  - `@playwright/test` en `@axe-core/playwright` (npm): browsertests en toegankelijkheid, zoals in het Coachboard. De starterkit brengt zelf geen browsertests mee. Claude Code weegt eerst de browsertests van Pest af en legt het verschil voor, in deel C, sessie 2.
 
 ## Aanvulling van 23 november 2026
 
@@ -110,6 +117,40 @@ Bij ja: de pagina komt in deel C, en in deel D in de SSR-test en de Lighthouse-m
 Alle acht series zijn voor 13 t/m 16 jaar (`plans/stap-2-inhoud.md`). "13-14 jaar" en "15-16 jaar" tonen dus dezelfde lijst: een filter dat niets doet. Voorstel: stap 4 bouwt het filter niet. Het komt terug zodra een serie andere leeftijden heeft. De kolom `ages` blijft, en elke serie toont haar leeftijd met `agesLabel()`.
 
 Bij ja vervalt: het filter in de tests en de pagina's van deel C, de teksten "Leeftijd" en "Alle leeftijden", de vorm van het filter in de URL en de regel over het filter in "Klaar als". De browsertest gaat van de startpagina direct naar een serie.
+
+**Besluit:** open.
+
+## Aanvulling van 30 november 2026
+
+Drie voorstellen na deel B. Elk geldt pas na Kays ja; het besluit staat eronder. De startprompts van deel C en D verwijzen hiernaar.
+
+### 4. Een bestand zonder series is een fout
+
+Nu mag `library.json` zonder series: de serie-bestanden zijn er nog niet. Door besluit A haalt zo'n bestand alle series weg, met hun koppelingen. De volgende goede import zet ze terug, met nieuwe ids; tot dan heeft de site geen series. Voorstel: zodra de drie serie-bestanden er zijn, is een bestand zonder series een fout en blijft de database ongemoeid, net als bij besluit C.
+
+Bij ja: in deel D, met een test. Tot dan mag een lege lijst.
+
+**Besluit:** open.
+
+### 5. Een gepubliceerde URL van een oefening blijft werken
+
+Een oefening staat onder haar serie: `/nl/series/{serie}/{oefening}`. Haalt een import haar uit die serie of archiveert hij haar, dan geeft dat adres een 404, want gearchiveerde oefeningen vallen overal weg. Volgens `AGENTS.md` blijft een gepubliceerde URL werken. Voorstel:
+
+- Staat de oefening nu in een andere serie, dan stuurt het adres door (301) naar haar plek daar; bij meer series naar de eerste op positie.
+- Staat ze in geen serie meer, of is ze gearchiveerd, dan stuurt het adres door naar de serie.
+- Een slug die nooit heeft bestaan, geeft een 404.
+
+Een serie die je weghaalt (besluit A), geeft daarna een 404, met alles eronder. Wil je dat niet, dan wordt een serie net als een oefening gearchiveerd: een migratie en een aanpassing van de import erbij.
+
+Bij ja: in deel C, sessie 1, een test voor elk geval. Bij nee: ook een gearchiveerde slug geeft een 404.
+
+**Besluit:** open.
+
+### 6. De naam van de site
+
+De site heeft nog een werktitel. De naam komt in de kop van de startpagina, in elke paginatitel (deel D) en als afzender van de mail in stap 5. Voorstel: Handball Coachboard Academy. Zo heet ook het adres, academy.handballcoachboard.com, en het sluit aan op Handball Coachboard.
+
+Bij ja: de naam komt overal waar nu de werktitel staat, ook in `AGENTS.md` en `plan.md`.
 
 **Besluit:** open.
 
@@ -208,12 +249,13 @@ step-4c-pages.
 Doel: tests die nu nog falen. Kay schrijft daarna zelf de routes, de controllers en de eerste versie van de
 pagina's.
 
-Lees eerst "Aanvulling van 23 november 2026" in het plan: een voorstel met het besluit ja hoort bij dit
-deel, een voorstel dat nog open is niet.
+Lees eerst de aanvullingen van 23 en 30 november 2026 in het plan: een voorstel met het besluit ja hoort
+bij dit deel, een voorstel dat nog open is niet. Lees ook app/Models/Series.php en app/Models/Exercise.php.
 
 1. Schrijf tests voor de drie routes: de startpagina toont de series op positie; het filter op leeftijd
    toont alleen passende series; een serie toont haar oefeningen in volgorde; een oefening krijgt haar bord,
-   haar link, en de vorige en volgende in de serie; een onbekende of gearchiveerde slug geeft 404.
+   haar link, en de vorige en volgende in de serie; een onbekende slug geeft 404, en een gearchiveerde ook,
+   tenzij voorstel 5 ja is.
 2. Schrijf voor Kay op, in het Nederlands: welke routes, controllers en pagina's de tests verwachten, welke
    props elke pagina krijgt, hoe hij StepDrawing gebruikt, en welke functies hij uit @coachboard haalt voor
    de bestaande teksten.
@@ -229,8 +271,8 @@ step-4c-pages.
 
 Kay heeft de routes, de controllers en de eerste versie van de pagina's geschreven.
 
-Lees eerst "Aanvulling van 23 november 2026" in het plan: een voorstel met het besluit ja hoort bij dit
-deel, een voorstel dat nog open is niet.
+Lees eerst de aanvullingen van 23 en 30 november 2026 in het plan: een voorstel met het besluit ja hoort
+bij dit deel, een voorstel dat nog open is niet.
 
 1. Review zijn code: leg uit wat beter kan en waarom. Pas alleen aan wat hij goedkeurt.
 2. Werk de pagina's af volgens het plan: telefoon eerst, de opbouw van de itempagina van het Coachboard
@@ -251,8 +293,8 @@ browsertests mee; leg eerst het verschil voor met de browsertests van Pest. Wach
 Lees AGENTS.md en plans/stap-4-lezen-zonder-account.md. Werk alleen aan deel D, op de branch
 step-4d-release.
 
-Lees eerst "Aanvulling van 23 november 2026" in het plan: een voorstel met het besluit ja hoort bij dit
-deel, een voorstel dat nog open is niet.
+Lees eerst de aanvullingen van 23 en 30 november 2026 in het plan: een voorstel met het besluit ja hoort
+bij dit deel, een voorstel dat nog open is niet.
 
 1. Paginatitels en beschrijvingen volgens de door Kay goedgekeurde vorm. De canonical van een oefening wijst
    naar https://handballcoachboard.com/nl/<canonical_path>; series en de startpagina zijn hun eigen canonical.
